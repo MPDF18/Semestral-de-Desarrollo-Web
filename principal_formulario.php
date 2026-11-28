@@ -1,57 +1,87 @@
 <?php
+defined('APP_ACCESO') || define('APP_ACCESO', true);
+require_once __DIR__ . '/includes/funciones.php';
+requerir_rol(['miembro', 'admin']);
+
+$errores = isset($errores) ? $errores : [];
+$valores = isset($valores) ? $valores : [];
+$d = datos();
+$r = reglas();
+$usuario = usuario_actual();
+$esAdmin = $usuario->getRol() === 'admin';
+$hoy = date('Y-m-d');
+$maxFecha = date('Y-m-d', strtotime('+90 days'));
+$miembroActual = $esAdmin ? (isset($valores['miembro']) ? (int) $valores['miembro'] : 0) : $usuario->getMiembroId();
+$horasHoy = $miembroActual ? horas_salas_del_dia($miembroActual, $hoy) : 0;
+
 $titulo = 'Nueva reserva';
 $descripcion = 'Reserva un puesto, oficina, sala o la terraza de CoSpace.';
-include 'header.php';
+require_once __DIR__ . '/includes/encabezado.php';
 ?>
-    <main class="eq01-contenido">
+    <main class="eq01-contenido" id="contenido">
         <h1>Nueva reserva</h1>
-        <p class="eq01-aviso">Reservas en bloques de 1 hora, de 8:00 a 20:00. Máximo 4 horas por día.</p>
-        <p class="eq01-aviso">Horas usadas hoy: <strong>2 de 4</strong>.</p>
-        <form id="eq01-form-reserva" action="#" method="post" class="eq01-formulario">
+        <p class="eq01-aviso">Reservas en bloques de <?= e($r['bloque_horas']) ?> hora(s), de <?= e($r['apertura']) ?> a <?= e($r['cierre']) ?>. Máximo <?= e($r['max_horas_dia']) ?> horas por día en salas de reuniones.</p>
+        <?php if (!$esAdmin): ?>
+        <p class="eq01-aviso">Horas de sala usadas hoy: <strong><?= e($horasHoy) ?> de <?= e($r['max_horas_dia']) ?></strong>.</p>
+        <?php endif; ?>
+        <?= mostrar_errores($errores) ?>
+        <form id="eq01-form-reserva" action="procesar_principal.php" method="post" class="eq01-formulario" novalidate>
+            <?= csrf_campo() ?>
             <fieldset class="eq01-grupo">
                 <legend>Datos de la reserva</legend>
 
-                <label for="eq01-tipo">Tipo de espacio:</label>
-                <select id="eq01-tipo" name="tipo" required>
+                <?php if ($esAdmin): ?>
+                <label for="eq01-miembro">Miembro:</label>
+                <select id="eq01-miembro" name="miembro" required>
                     <option value="">Seleccione…</option>
-                    <option value="puesto">Puesto flexible</option>
-                    <option value="oficina">Oficina privada</option>
-                    <option value="sala">Sala de reuniones</option>
-                    <option value="terraza">Terraza</option>
+                    <?php foreach (miembros_todos() as $id => $m): ?>
+                        <option value="<?= e($id) ?>"<?= seleccionado($valores, 'miembro', $id) ?>><?= e($m['nombre'] . ' ' . $m['apellido']) ?></option>
+                    <?php endforeach; ?>
                 </select>
+                <?= error_campo($errores, 'miembro') ?>
+                <?php endif; ?>
+
+                <label for="eq01-espacio">Espacio:</label>
+                <select id="eq01-espacio" name="espacio" required>
+                    <option value="">Seleccione…</option>
+                    <?php foreach ($d['tipos'] as $clave => $nombreTipo): ?>
+                    <optgroup label="<?= e($nombreTipo) ?>">
+                        <?php foreach ($d['espacios'] as $id => $esp): ?>
+                            <?php if ($esp['tipo'] === $clave): ?>
+                            <option value="<?= e($id) ?>"<?= seleccionado($valores, 'espacio', $id) ?>><?= e($esp['nombre']) ?> (hasta <?= e($esp['capacidad']) ?>)</option>
+                            <?php endif; ?>
+                        <?php endforeach; ?>
+                    </optgroup>
+                    <?php endforeach; ?>
+                </select>
+                <?= error_campo($errores, 'espacio') ?>
 
                 <label for="eq01-fecha">Fecha:</label>
-                <input type="date" id="eq01-fecha" name="fecha" min="2026-10-20" required>
+                <input type="date" id="eq01-fecha" name="fecha" value="<?= valor_anterior($valores, 'fecha') ?>" min="<?= e($hoy) ?>" max="<?= e($maxFecha) ?>" required>
+                <?= error_campo($errores, 'fecha') ?>
 
-                <label for="eq01-bloque-horario">Bloque horario (1 hora):</label>
+                <label for="eq01-bloque-horario">Bloque horario:</label>
                 <select id="eq01-bloque-horario" name="bloque" required>
                     <option value="">Seleccione…</option>
-                    <option value="08:00">08:00 – 09:00</option>
-                    <option value="09:00">09:00 – 10:00</option>
-                    <option value="10:00">10:00 – 11:00</option>
-                    <option value="11:00">11:00 – 12:00</option>
-                    <option value="12:00">12:00 – 13:00</option>
-                    <option value="13:00">13:00 – 14:00</option>
-                    <option value="14:00">14:00 – 15:00</option>
-                    <option value="15:00">15:00 – 16:00</option>
-                    <option value="16:00">16:00 – 17:00</option>
-                    <option value="17:00">17:00 – 18:00</option>
-                    <option value="18:00">18:00 – 19:00</option>
-                    <option value="19:00">19:00 – 20:00</option>
+                    <?php foreach (bloques_validos() as $inicio => $texto): ?>
+                        <option value="<?= e($inicio) ?>"<?= seleccionado($valores, 'bloque', $inicio) ?>><?= e($texto) ?></option>
+                    <?php endforeach; ?>
                 </select>
+                <?= error_campo($errores, 'bloque') ?>
 
                 <label for="eq01-personas">Número de personas:</label>
-                <input type="number" id="eq01-personas" name="personas" min="1" max="20" value="1" required>
+                <input type="number" id="eq01-personas" name="personas" min="1" max="20" value="<?= valor_anterior($valores, 'personas', '1') ?>" required>
+                <?= error_campo($errores, 'personas') ?>
 
                 <label for="eq01-codigo">Código de reserva (lo asigna el sistema):</label>
-                <input type="text" id="eq01-codigo" name="codigo" value="CS-0124"
-                       pattern="[A-Za-z]{2}-[0-9]{4}" title="2 letras, un guion y 4 números" readonly>
+                <input type="text" id="eq01-codigo" value="<?= e(siguiente_codigo()) ?>" readonly aria-readonly="true">
 
                 <label for="eq01-notas">Notas (opcional):</label>
-                <textarea id="eq01-notas" name="notas" rows="3" maxlength="200"></textarea>
+                <textarea id="eq01-notas" name="notas" rows="3" maxlength="200"><?= valor_anterior($valores, 'notas') ?></textarea>
+                <?= error_campo($errores, 'notas') ?>
             </fieldset>
             <button type="submit" class="eq01-boton">Reservar</button>
-            <p><a href="principal-listado.php">Volver a mis reservas</a></p>
+            <p><a href="principal_listado.php">Volver a reservas</a></p>
         </form>
     </main>
-<?php include 'footer.php'; ?>
+<?php require_once __DIR__ . '/includes/pie.php'; ?>

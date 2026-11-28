@@ -1,25 +1,26 @@
-<?php if (session_status() === PHP_SESSION_NONE) { session_start(); } ?>
+<?php
+defined('APP_ACCESO') or exit('Acceso denegado');
+// Encabezado común: cada página define $titulo y $descripcion antes de incluirlo.
+require_once __DIR__ . '/funciones.php';
+$titulo = isset($titulo) ? $titulo : 'CoSpace';
+$descripcion = isset($descripcion) ? $descripcion : 'CoSpace, coworking con reserva de espacios en línea.';
+?>
 <!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="<?= htmlspecialchars($descripcion) ?>">
-    <title><?= htmlspecialchars($titulo) ?> | CoSpace</title>
+    <meta name="description" content="<?= e($descripcion) ?>">
+    <title><?= e($titulo) ?> | CoSpace</title>
     <link rel="stylesheet" href="css/estilos.css">
 </head>
 <body>
+    <a class="eq01-saltar" href="#contenido">Saltar al contenido</a>
     <header class="eq01-encabezado">
         <img src="img/logo.png" alt="Logo de CoSpace" width="100" height="100" class="eq01-logo">
-        <nav class="eq01-menu">
-            <ul>
-                <li><a href="index.php">Inicio</a></li>
-                <li><a href="principal-listado.php">Reservas</a></li>
-                <li><a href="principal-formulario.php">Nueva reserva</a></li>
-                <li><a href="secundaria-formulario.php">Miembros</a></li>
-                <li><a href="panel.php">Panel</a></li>
-                <li><a href="perfil.php">Mi perfil</a></li>
-                <li><a href="login.php">Iniciar sesión</a></li>
-            </ul>
-        </nav>
+        <?php require_once __DIR__ . '/menu.php'; ?>
     </header>
+    <?php if (!empty($_SESSION['aviso'])): ?>
+        <p class="eq01-aviso eq01-aviso-global" role="status"><?= e($_SESSION['aviso']) ?></p>
+        <?php unset($_SESSION['aviso']); ?>
+    <?php endif; ?>
