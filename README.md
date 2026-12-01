@@ -64,8 +64,9 @@ Copiar la carpeta en `C:\xampp\htdocs`, encender Apache en XAMPP y abrir `http:/
 
 Con PHP 8 con pdo_mysql y mbstring y MySQL 8, crear una base vacía llamada cospace con utf8mb4. Importar sql/schema.sql, sql/seed.sql y sql/procedimientos.sql en ese orden con una cuenta de mantenimiento. Cambiar la contraseña ficticia en una copia local de sql/usuario.sql y ejecutar esa copia para crear la cuenta de la aplicación. Copiar config/config.example.php a config/config.php y configurar la misma contraseña. Desde la raíz del proyecto ejecutar php -S 127.0.0.1:8000 y abrir /login.php.
 
-Versión para revisión del equipo. Las pruebas locales cubren los CRUD de reservas y miembros, los permisos de los tres roles, el reporte entre fechas y la restauración. El registro de cuentas y la auditoría de inicio de sesión siguen pendientes de integración.
+Versión para revisión del equipo. Las pruebas locales cubren los CRUD de reservas y miembros, los permisos de los tres roles, el reporte entre fechas y la restauración. El registro público crea la cuenta y la ficha de miembro en una transacción. Los accesos correctos quedan registrados en auditoría.
 
 ### Declaración de IA del Hito 3
 
 ChatGPT (Codex) generó y modificó código PHP y SQL, ejecutó pruebas locales y redactó documentación de respaldo y seguridad. El equipo debe revisar los cambios, confirmar con el docente su admisibilidad según la política del hito y documentar sus propios aportes.
+

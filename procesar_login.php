@@ -44,11 +44,16 @@ if ($v->hayErrores()) {
     exit;
 }
 
+$auditar = conexion_local()->prepare("INSERT INTO auditoria(id_usuario,accion,tabla,id_registro)
+    SELECT id_usuario,'login','usuarios',id_usuario FROM usuarios WHERE usuario=?");
+$auditar->execute([$usuario->getUsuario()]);
+if ($auditar->rowCount() !== 1) { throw new RuntimeException('Cuenta no disponible.'); }
 session_regenerate_id(true);
 unset($_SESSION['intentos_login'], $_SESSION['bloqueo_login']);
 $_SESSION['usuario'] = $usuario->getUsuario();
 aviso('Bienvenido, ' . $usuario->getNombre() . '.');
 if ($usuario->getRol() === 'recepcion') { redirigir('principal_listado.php'); }
 redirigir($usuario->getRol() === 'admin' ? 'panel.php' : 'perfil.php');
+
 
 

@@ -33,14 +33,6 @@ $v->longitud('email', $valores['email'], 5, 80, 'Correo electrónico');
 $v->correo('email', $valores['email']);
 $v->requerido('usuario', $valores['usuario'], 'Usuario');
 $v->usuario('usuario', $valores['usuario']);
-if ($v->getError('usuario') === '') {
-    foreach (array_keys(usuarios_todos()) as $existente) {
-        if (strcasecmp($existente, $valores['usuario']) === 0) {
-            $v->agregarError('usuario', 'Ese nombre de usuario ya está en uso. Elige otro.');
-            break;
-        }
-    }
-}
 $v->requerido('contrasena', $contrasena, 'Contraseña');
 $v->contrasena('contrasena', $contrasena);
 $v->requerido('contrasena2', $contrasena2, 'Repite la contraseña');
@@ -52,16 +44,30 @@ if ($v->hayErrores()) {
     exit;
 }
 
-// Se crea el miembro y el usuario. Solo se guarda el hash de la contraseña.
-$todos = miembros_todos();
-$miembroId = max(array_keys($todos)) + 1;
-$miembro = new Miembro($miembroId, $valores['nombre'], $valores['apellido'], $valores['email'], '', 'flexible');
-$_SESSION['miembros_nuevos'][$miembroId] = $miembro->comoArreglo();
-
-$nuevo = new Usuario($valores['usuario'], $miembro->nombreCompleto(), $valores['email'], '', 'miembro', $miembroId);
-$nuevo->setContrasena($contrasena);
-$_SESSION['usuarios_nuevos'][$valores['usuario']] = $nuevo->comoArreglo();
-
+$nombreCompleto = $valores['nombre'].' '.$valores['apellido'];
+$hash = password_hash($contrasena, PASSWORD_DEFAULT);
+$db = conexion_local();
+try {
+    $db->beginTransaction();
+    $db->prepare("INSERT INTO miembros(nombre,correo,plan) VALUES(?,?,'flexible')")
+       ->execute([$nombreCompleto,$valores['email']]);
+    $miembroId = (int)$db->lastInsertId();
+    $db->prepare("INSERT INTO usuarios(usuario,correo,clave_hash,id_miembro,id_rol) VALUES(?,?,?,?,(SELECT id_rol FROM roles WHERE nombre='miembro'))")
+       ->execute([$valores['usuario'],$valores['email'],$hash,$miembroId]);
+    $usuarioId = (int)$db->lastInsertId();
+    $auditar = $db->prepare("INSERT INTO auditoria(id_usuario,accion,tabla,id_registro) VALUES(?,'insertar',?,?)");
+    $auditar->execute([$usuarioId,'usuarios',$usuarioId]);
+    $auditar->execute([$usuarioId,'miembros',$miembroId]);
+    $db->commit();
+} catch (PDOException $e) {
+    if ($db->inTransaction()) { $db->rollBack(); }
+    error_log('CoSpace registro: '.$e->getMessage());
+    $errores = ['general'=>($e->errorInfo[1] ?? 0) == 1062
+        ? 'El correo o el usuario ya está registrado.'
+        : 'No se pudo completar el registro.'];
+    require __DIR__.'/registro.php';
+    exit;
+}
 $titulo = 'Registro completado';
 $descripcion = 'Confirmación del registro de un nuevo usuario en CoSpace.';
 require_once __DIR__ . '/includes/encabezado.php';
@@ -71,12 +77,13 @@ require_once __DIR__ . '/includes/encabezado.php';
         <p class="eq01-exito" role="status">Tu cuenta fue creada correctamente.</p>
         <dl class="eq01-datos">
             <dt>Nombre</dt>
-            <dd><?= e($nuevo->getNombre()) ?></dd>
+            <dd><?= e($nombreCompleto) ?></dd>
             <dt>Correo electrónico</dt>
-            <dd><?= e($nuevo->getCorreo()) ?></dd>
+            <dd><?= e($valores['email']) ?></dd>
             <dt>Usuario</dt>
-            <dd><?= e($nuevo->getUsuario()) ?></dd>
+            <dd><?= e($valores['usuario']) ?></dd>
         </dl>
         <p><a href="login.php">Inicia sesión</a> para reservar tu espacio.</p>
     </main>
 <?php require_once __DIR__ . '/includes/pie.php'; ?>
+
