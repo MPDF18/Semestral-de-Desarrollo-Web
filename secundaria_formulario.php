@@ -18,7 +18,7 @@ if ($id && !$errores) {
     $valores=$q->fetch(PDO::FETCH_ASSOC);
     if (!$valores) { http_response_code(404); exit('Miembro no disponible.'); }
 }
-$listado=$db->query("SELECT m.*, COALESCE(h.horas,0) AS horas FROM miembros m LEFT JOIN (SELECT id_miembro,SUM(TIMESTAMPDIFF(MINUTE,TIMESTAMP(fecha,inicio),TIMESTAMP(fecha,fin)))/60 AS horas FROM reservas WHERE estado='confirmada' AND EXTRACT(YEAR_MONTH FROM fecha)=EXTRACT(YEAR_MONTH FROM CURRENT_DATE) GROUP BY id_miembro) h USING(id_miembro) ORDER BY m.nombre");
+$listado=$db->query("SELECT m.*, COALESCE(h.horas,0) AS horas FROM miembros m LEFT JOIN (SELECT id_miembro,SUM(TIMESTAMPDIFF(MINUTE,TIMESTAMP(fecha,inicio),TIMESTAMP(fecha,fin)))/60 AS horas FROM reservas WHERE estado<>'cancelada' AND EXTRACT(YEAR_MONTH FROM fecha)=EXTRACT(YEAR_MONTH FROM CURRENT_DATE) GROUP BY id_miembro) h USING(id_miembro) ORDER BY m.nombre");
 $titulo = 'Miembros';
 $descripcion = 'Registro y listado de miembros del coworking CoSpace.';
 require_once __DIR__ . '/includes/encabezado.php';

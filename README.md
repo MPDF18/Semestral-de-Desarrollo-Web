@@ -1,6 +1,6 @@
 # CoSpace
 
-Equipo 01 · Desarrollo Web · Hito #1
+Equipo 01 · Desarrollo Web · Hito #3
 
 ## Integrantes y roles del hito
 
@@ -24,18 +24,18 @@ Copiar la carpeta en `C:\xampp\htdocs`, encender Apache en XAMPP y abrir `http:/
 - **Color de acento:** `#6A1B9A`
 - **Campo especial:** código de reserva (2 letras, guion y 4 números, ej. `CS-0123`)
 - **Regla de negocio:** las salas de reuniones se reservan en bloques de 1 hora, de 8:00 a.m. a 8:00 p.m., con un máximo de 4 horas por miembro por día. El bloque, el horario y el máximo son parámetros configurables.
+- **Cambio del Hito 2:** entre dos reservas de la misma sala debe quedar al menos un bloque de 1 hora libre para limpieza. El tiempo de limpieza se guarda en `reglas_reserva.limpieza_minutos` (60 por defecto) y el administrador lo cambia desde el panel. Ejemplo del docente: con Sala Cobre reservada de 09:00 a 11:00, reservar de 11:00 a 12:00 se rechaza y de 12:00 a 13:00 se acepta.
 
 ## Validación W3C
 
 ### CSS
 
-![Validación CSS](docs/validacion/css.png)
+![Validación CSS](docs/validacion/css.jpg)
 
 ### HTML
 
 ![index.php](docs/validacion/index.png)
 ![login.php](docs/validacion/login.png)
-![registro.php](docs/validacion/registro.png)
 ![recuperar.php](docs/validacion/recuperar.png)
 ![panel.php](docs/validacion/panel.png)
 ![perfil.php](docs/validacion/perfil.png)
@@ -62,7 +62,7 @@ Copiar la carpeta en `C:\xampp\htdocs`, encender Apache en XAMPP y abrir `http:/
 
 ## Hito 3 · Persistencia en MySQL
 
-Con PHP 8 con pdo_mysql y mbstring y MySQL 8, crear una base vacía llamada cospace con utf8mb4. Importar sql/schema.sql, sql/seed.sql y sql/procedimientos.sql en ese orden con una cuenta de mantenimiento. Cambiar la contraseña ficticia en una copia local de sql/usuario.sql y ejecutar esa copia para crear la cuenta de la aplicación. Copiar config/config.example.php a config/config.php y configurar la misma contraseña. Desde la raíz del proyecto ejecutar php -S 127.0.0.1:8000 y abrir /login.php.
+Con PHP 8 con pdo_mysql y mbstring y **MySQL 8** (no MariaDB: el esquema usa la intercalación `utf8mb4_0900_ai_ci` y `REGEXP_LIKE`, que MariaDB no admite), crear una base vacía llamada cospace con utf8mb4. Importar sql/schema.sql, sql/seed.sql y sql/procedimientos.sql en ese orden con una cuenta de mantenimiento. Cambiar la contraseña ficticia en una copia local de sql/usuario.sql y ejecutar esa copia para crear la cuenta de la aplicación. Copiar config/config.example.php a config/config.php y configurar la misma contraseña. Desde la raíz del proyecto ejecutar php -S 127.0.0.1:8000 y abrir /login.php.
 
 Versión para revisión del equipo. Las pruebas locales cubren los CRUD de reservas y miembros, los permisos de los tres roles, el reporte entre fechas y la restauración. El registro público crea la cuenta y la ficha de miembro en una transacción. Los accesos correctos quedan registrados en auditoría.
 
@@ -70,7 +70,17 @@ Versión para revisión del equipo. Las pruebas locales cubren los CRUD de reser
 
 ChatGPT (Codex) generó y modificó código PHP y SQL, ejecutó pruebas locales y redactó documentación de respaldo y seguridad. El equipo debe revisar los cambios, confirmar con el docente su admisibilidad según la política del hito y documentar sus propios aportes.
 
+Claude (Anthropic) revisó el proyecto contra las indicaciones del Hito 2 y del Hito 3. Modificó `sql/schema.sql`, `sql/seed.sql`, `sql/procedimientos.sql`, `sql/usuario.sql`, `config/datos_demo.php`, `includes/funciones.php`, `panel.php`, `procesar_panel.php`, `principal_listado.php`, `principal_formulario.php`, `principal_detalle.php`, `secundaria_formulario.php`, `procesar_secundaria.php`, `clases/Reserva.php`, `index.php` y este README. También creó `sql/migraciones/002_estados_limpieza.sql`. Los cambios fueron: la regla de limpieza entre reservas de sala, los estados de los registros semilla, las semillas del Hito 2 el panel conectado a MySQL, la búsqueda con tildes y ñ (antes daba error 500) y la edición de reservas pendientes. Probó la instalación y los casos del docente en MySQL 8.
+
 
 ### Demostración del cambio de tipo de uso
 
-En una base de práctica vacía con utf8mb4, ejecutar sql/migraciones/demo_antes.sql para reproducir los cinco horarios anteriores al cambio. Aplicar sql/migraciones/001_tipo_uso.sql. El SELECT intermedio muestra cinco reservas con el valor predeterminado reunión. El UPDATE reclasifica CS-8803 y CS-8804. Para comprobar el reporte, cargar sql/procedimientos.sql en esa base y ejecutar `CALL sp_horas_por_uso('2026-12-01','2026-12-03');`. Los resultados esperados en minutos son 180 de reunión, 540 de trabajo individual y 240 de evento. La instalación ordinaria usa el esquema final y omite los dos scripts de demostración.
+En una base de práctica vacía con utf8mb4, ejecutar sql/migraciones/demo_antes.sql para reproducir los cinco horarios anteriores al cambio. Aplicar sql/migraciones/001_tipo_uso.sql. El SELECT intermedio muestra cinco reservas con el valor predeterminado reunión. El UPDATE reclasifica CS-8803 y CS-8804. Para comprobar el reporte, cargar sql/procedimientos.sql en esa base y ejecutar `CALL sp_horas_por_uso('2026-12-01','2026-12-03');`. En esa demostración las cinco reservas siguen confirmadas, así que los resultados esperados en minutos son 180 de reunión, 540 de trabajo individual y 240 de evento. La instalación ordinaria usa el esquema final y omite los scripts de demostración.
+
+### Registros semilla y estados
+
+Los cinco registros semilla del docente se cargan con su estado original: CS-8801 y CS-8802 confirmadas, CS-8803 pendiente, CS-8804 con check-in realizado y CS-8805 cancelada. El reporte de horas suma todas las reservas que no están canceladas. En la instalación ordinaria, `CALL sp_horas_por_uso('2026-12-01','2026-12-03');` devuelve 120 minutos de reunión, 540 de trabajo individual y 240 de evento (15 horas), porque CS-8805 está cancelada.
+
+Para una base creada antes de este cambio, aplicar `sql/migraciones/002_estados_limpieza.sql` y volver a cargar `sql/procedimientos.sql` después de borrar los cuatro procedimientos.
+
+Los tres registros semilla del Hito 2 (CS-7301, CS-7302 y CS-7303) están en `config/datos_demo.php`.

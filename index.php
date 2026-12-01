@@ -30,7 +30,7 @@ $r = reglas();
                 <li>Realiza tu reserva en línea.</li>
                 <li>Disfruta de tu espacio de trabajo.</li>
             </ol>
-            <p class="eq01-aviso">Las salas de reuniones se reservan en bloques de <?= e($r['bloque_horas']) ?> hora(s), de <?= e($r['apertura']) ?> a <?= e($r['cierre']) ?>, con un máximo de <?= e($r['max_horas_dia']) ?> horas por miembro al día.</p>
+            <p class="eq01-aviso">Las salas de reuniones se reservan en bloques de <?= e($r['bloque_horas']) ?> hora(s), de <?= e($r['apertura']) ?> a <?= e($r['cierre']) ?>, con un máximo de <?= e($r['max_horas_dia']) ?> horas por miembro al día. Entre dos reservas de la misma sala quedan <?= e($r['limpieza_minutos']) ?> minutos libres para limpieza.</p>
         </section>
     </main>
 <?php require_once __DIR__ . '/includes/pie.php'; ?>

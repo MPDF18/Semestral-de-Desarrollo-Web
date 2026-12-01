@@ -16,7 +16,7 @@ INSERT INTO `tipos_espacio` (`id_tipo`, `nombre`) VALUES (3,'Puesto flexible'),(
 
 INSERT INTO `espacios` (`id_espacio`, `nombre`, `id_tipo`) VALUES (1,'Sala Cobre',1),(2,'Terraza Aurora',2),(3,'Puesto Flex 07',3);
 
-INSERT INTO `reservas` (`id_reserva`, `codigo`, `id_miembro`, `id_espacio`, `fecha`, `inicio`, `fin`, `estado`, `tipo_uso`) VALUES (1,'CS-8801',1,1,'2026-12-01','09:00:00','10:00:00','confirmada','reunión'),(2,'CS-8802',2,1,'2026-12-01','10:00:00','11:00:00','confirmada','reunión'),(3,'CS-8803',3,2,'2026-12-03','15:00:00','19:00:00','confirmada','evento'),(4,'CS-8804',4,3,'2026-12-02','08:00:00','17:00:00','confirmada','trabajo individual'),(5,'CS-8805',5,1,'2026-12-01','13:00:00','14:00:00','confirmada','reunión');
+INSERT INTO `reservas` (`id_reserva`, `codigo`, `id_miembro`, `id_espacio`, `fecha`, `inicio`, `fin`, `estado`, `tipo_uso`) VALUES (1,'CS-8801',1,1,'2026-12-01','09:00:00','10:00:00','confirmada','reunión'),(2,'CS-8802',2,1,'2026-12-01','10:00:00','11:00:00','confirmada','reunión'),(3,'CS-8803',3,2,'2026-12-03','15:00:00','19:00:00','pendiente','evento'),(4,'CS-8804',4,3,'2026-12-02','08:00:00','17:00:00','check-in','trabajo individual'),(5,'CS-8805',5,1,'2026-12-01','13:00:00','14:00:00','cancelada','reunión');
 /*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
 
 /*!40101 SET SQL_MODE=@OLD_SQL_MODE */;
@@ -29,7 +29,7 @@ INSERT INTO `reservas` (`id_reserva`, `codigo`, `id_miembro`, `id_espacio`, `fec
 
 
 INSERT INTO roles (id_rol,nombre) VALUES (1,'miembro'),(2,'recepcion'),(3,'administrador');
-INSERT INTO reglas_reserva VALUES (1,'08:00','20:00',60,240,8805);
+INSERT INTO reglas_reserva (id,apertura,cierre,bloque_minutos,max_minutos_dia,ultimo_codigo,limpieza_minutos) VALUES (1,'08:00','20:00',60,240,8805,60);
 UPDATE espacios SET capacidad=10 WHERE nombre='Sala Cobre';
 UPDATE espacios SET capacidad=20 WHERE nombre='Terraza Aurora';
 INSERT INTO usuarios(usuario,correo,clave_hash,id_rol,id_miembro) VALUES ('julian.demo','julian.demo@cospace.test','$2y$12$F9EXEPGqq9Od6gd6thJxce0m.1x7qhrFjj5cyMDX9RUqY/dd7KJVG',1,1);

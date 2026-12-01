@@ -43,7 +43,7 @@ foreach (['r.fecha >= ?' => $desde, 'r.fecha <= ?' => $hasta, 't.nombre = ?' => 
     }
 }
 if ($buscar !== '') {
-    $where .= ' AND (LOCATE(?, m.nombre) > 0 OR LOCATE(?, r.codigo) > 0)';
+    $where .= ' AND (LOCATE(?, m.nombre) > 0 OR LOCATE(?, CONVERT(r.codigo USING utf8mb4)) > 0)';
     $params[] = $buscar;
     $params[] = $buscar;
 }
@@ -138,7 +138,7 @@ require_once __DIR__ . '/includes/encabezado.php';
                         <td><?= e($fila['espacio']) ?></td>
                         <td><time datetime="<?= e($fila['fecha']) ?>"><?= e(formatear_fecha_corta($fila['fecha'])) ?></time></td>
                         <td><?= e($fila['inicio']) ?> – <?= e($fila['fin']) ?></td>
-                        <td class="<?= $fila['estado'] === 'cancelada' ? 'eq01-estado-cancelada' : '' ?>"><?= e(ucfirst($fila['estado'])) ?></td>
+                        <td class="<?= $fila['estado'] === 'cancelada' ? 'eq01-estado-cancelada' : '' ?>"><?= e(etiqueta_estado($fila['estado'])) ?></td>
                         <td><a href="principal_detalle.php?codigo=<?= e(urlencode($fila['codigo'])) ?>">Ver detalle</a></td>
                     </tr>
                 <?php endforeach; ?>

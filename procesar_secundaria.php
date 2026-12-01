@@ -56,7 +56,7 @@ if (!$errores) {
         error_log($e->getMessage());
         $codigo=$e->errorInfo[1] ?? 0;
         $errores['general']=match ($codigo) {
-            1451=>'El miembro tiene reservas o una cuenta asociada. Se conserva su ficha.',
+            1451, 1217=>'El miembro tiene reservas o una cuenta asociada. Se conserva su ficha.',
             1062=>'Este correo ya pertenece a otro miembro.',
             default=>'No se pudo guardar el cambio.'
         };

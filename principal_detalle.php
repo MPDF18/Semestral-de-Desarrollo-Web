@@ -19,10 +19,10 @@ require __DIR__ . '/includes/encabezado.php';
 <?php if ($reserva): ?>
 <dl class="eq01-datos">
 <?php foreach (['codigo'=>'Código','miembro'=>'Miembro','espacio'=>'Espacio','fecha'=>'Fecha','inicio'=>'Inicio','fin'=>'Fin','tipo_uso'=>'Tipo de uso','estado'=>'Estado'] as $campo=>$etiqueta): ?>
-<dt><?= e($etiqueta) ?></dt><dd><?= e($reserva[$campo]) ?></dd>
+<dt><?= e($etiqueta) ?></dt><dd><?= e($campo === 'estado' ? etiqueta_estado($reserva[$campo]) : $reserva[$campo]) ?></dd>
 <?php endforeach; ?>
 </dl>
-<?php if ($reserva['estado']==='confirmada'): ?>
+<?php if (in_array($reserva['estado'], ['pendiente','confirmada'], true)): ?>
 <a href="principal_formulario.php?editar=<?= e($codigo) ?>">Editar reserva</a>
 <a href="cancelacion.php?codigo=<?= e($codigo) ?>">Cancelar reserva</a>
 <?php endif; ?>

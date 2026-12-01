@@ -15,7 +15,7 @@ $maxFecha = date('Y-m-d', strtotime('+90 days'));
 $objetivo = $objetivo ?? limpiar($_GET['editar'] ?? '');
 if ($objetivo !== '' && !$errores) {
     require_once __DIR__.'/includes/consulta_reservas.php';
-    $q = $db->prepare("SELECT r.id_miembro miembro,r.id_espacio espacio,r.fecha,LEFT(r.inicio,5) inicio,LEFT(r.fin,5) fin,r.tipo_uso uso,r.personas,r.notas " . $origen . $alcance . " AND r.codigo=? AND r.estado='confirmada'");
+    $q = $db->prepare("SELECT r.id_miembro miembro,r.id_espacio espacio,r.fecha,LEFT(r.inicio,5) inicio,LEFT(r.fin,5) fin,r.tipo_uso uso,r.personas,r.notas " . $origen . $alcance . " AND r.codigo=? AND r.estado IN ('pendiente','confirmada')");
     $q->execute(array_merge($parametros,[$objetivo]));
     $valores=$q->fetch(PDO::FETCH_ASSOC);
     if (!$valores) { http_response_code(404); exit('Reserva no disponible.'); }

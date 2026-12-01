@@ -8,7 +8,7 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 }
 requerir_rol(['admin']);
 
-$campos = ['bloque_horas', 'apertura', 'cierre', 'max_horas_dia', 'zona', 'idioma'];
+$campos = ['bloque_horas', 'apertura', 'cierre', 'max_horas_dia', 'limpieza_minutos', 'zona', 'idioma'];
 $valores = [];
 foreach ($campos as $campo) {
     $valores[$campo] = limpiar(isset($_POST[$campo]) ? $_POST[$campo] : '');
@@ -27,6 +27,8 @@ $v->requerido('cierre', $valores['cierre'], 'Hora de cierre');
 $v->patron('cierre', $valores['cierre'], $hora, 'La hora de cierre no es válida (formato HH:MM).');
 $v->requerido('max_horas_dia', $valores['max_horas_dia'], 'Máximo de horas por día');
 $v->enteroEnRango('max_horas_dia', $valores['max_horas_dia'], 1, 12, 'Máximo de horas por día');
+$v->requerido('limpieza_minutos', $valores['limpieza_minutos'], 'Tiempo de limpieza');
+$v->enteroEnRango('limpieza_minutos', $valores['limpieza_minutos'], 0, 240, 'Tiempo de limpieza');
 $v->enLista('zona', $valores['zona'], ['utc', 'local'], 'Zona horaria');
 $v->enLista('idioma', $valores['idioma'], ['es', 'en'], 'Idioma');
 
@@ -45,13 +47,10 @@ if ($v->hayErrores()) {
     exit;
 }
 
-$_SESSION['reglas'] = [
-    'bloque_horas'  => (int) $valores['bloque_horas'],
-    'apertura'      => $valores['apertura'],
-    'cierre'        => $valores['cierre'],
-    'max_horas_dia' => (int) $valores['max_horas_dia'],
-    'zona'          => $valores['zona'],
-    'idioma'        => $valores['idioma'],
-];
+// Las reglas se guardan en MySQL para que los procedimientos de reserva las apliquen.
+$guardar = conexion_local()->prepare('UPDATE reglas_reserva SET apertura=?, cierre=?, bloque_minutos=?, max_minutos_dia=?, limpieza_minutos=? WHERE id=1');
+$guardar->execute([$valores['apertura'], $valores['cierre'], (int) $valores['bloque_horas'] * 60,
+    (int) $valores['max_horas_dia'] * 60, (int) $valores['limpieza_minutos']]);
+$_SESSION['preferencias'] = ['zona' => $valores['zona'], 'idioma' => $valores['idioma']];
 aviso('Configuración guardada. Las nuevas reservas usarán estas reglas.');
 redirigir('panel.php');

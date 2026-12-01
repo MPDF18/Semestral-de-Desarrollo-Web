@@ -124,6 +124,14 @@ function aviso($mensaje)
     $_SESSION['aviso'] = $mensaje;
 }
 
+// Texto que se muestra para cada estado de la reserva.
+function etiqueta_estado($estado)
+{
+    $etiquetas = ['pendiente' => 'Pendiente', 'confirmada' => 'Confirmada',
+                  'check-in' => 'Check-in realizado', 'cancelada' => 'Cancelada'];
+    return isset($etiquetas[$estado]) ? $etiquetas[$estado] : ucfirst((string) $estado);
+}
+
 // ---------- Datos de demostración ----------
 
 function datos()
@@ -135,11 +143,22 @@ function datos()
     return $datos;
 }
 
+// Reglas de reserva: se leen de la tabla reglas_reserva (las mismas que aplican los procedimientos).
+// Zona e idioma son preferencias de la sesión.
 function reglas()
 {
     $reglas = datos()['reglas'];
-    if (isset($_SESSION['reglas']) && is_array($_SESSION['reglas'])) {
-        $reglas = array_merge($reglas, $_SESSION['reglas']);
+    $reglas['limpieza_minutos'] = 60;
+    $fila = conexion_local()->query("SELECT LEFT(apertura,5) apertura, LEFT(cierre,5) cierre, bloque_minutos, max_minutos_dia, limpieza_minutos FROM reglas_reserva WHERE id=1")->fetch(PDO::FETCH_ASSOC);
+    if ($fila) {
+        $reglas['apertura'] = $fila['apertura'];
+        $reglas['cierre'] = $fila['cierre'];
+        $reglas['bloque_horas'] = intdiv((int) $fila['bloque_minutos'], 60);
+        $reglas['max_horas_dia'] = intdiv((int) $fila['max_minutos_dia'], 60);
+        $reglas['limpieza_minutos'] = (int) $fila['limpieza_minutos'];
+    }
+    if (isset($_SESSION['preferencias']) && is_array($_SESSION['preferencias'])) {
+        $reglas = array_merge($reglas, $_SESSION['preferencias']);
     }
     return $reglas;
 }
