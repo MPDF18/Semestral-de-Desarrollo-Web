@@ -43,7 +43,7 @@ foreach (['r.fecha >= ?' => $desde, 'r.fecha <= ?' => $hasta, 't.nombre = ?' => 
     }
 }
 if ($buscar !== '') {
-    $where .= ' AND (LOCATE(?, m.nombre) > 0 OR LOCATE(?, r.codigo) > 0)';
+    $where .= ' AND (LOCATE(?, m.nombre) > 0 OR LOCATE(?, CONVERT(r.codigo USING utf8mb4)) > 0)';
     $params[] = $buscar;
     $params[] = $buscar;
 }
