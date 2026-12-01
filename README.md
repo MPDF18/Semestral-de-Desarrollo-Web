@@ -70,3 +70,7 @@ Versión para revisión del equipo. Las pruebas locales cubren los CRUD de reser
 
 ChatGPT (Codex) generó y modificó código PHP y SQL, ejecutó pruebas locales y redactó documentación de respaldo y seguridad. El equipo debe revisar los cambios, confirmar con el docente su admisibilidad según la política del hito y documentar sus propios aportes.
 
+
+### Demostración del cambio de tipo de uso
+
+En una base de práctica vacía con utf8mb4, ejecutar sql/migraciones/demo_antes.sql para reproducir los cinco horarios anteriores al cambio. Aplicar sql/migraciones/001_tipo_uso.sql. El SELECT intermedio muestra cinco reservas con el valor predeterminado reunión. El UPDATE reclasifica CS-8803 y CS-8804. Para comprobar el reporte, cargar sql/procedimientos.sql en esa base y ejecutar `CALL sp_horas_por_uso('2026-12-01','2026-12-03');`. Los resultados esperados en minutos son 180 de reunión, 540 de trabajo individual y 240 de evento. La instalación ordinaria usa el esquema final y omite los dos scripts de demostración.
