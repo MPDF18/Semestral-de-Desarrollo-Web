@@ -58,9 +58,11 @@ CREATE TABLE `reglas_reserva` (
   `bloque_minutos` int NOT NULL,
   `max_minutos_dia` int NOT NULL,
   `ultimo_codigo` int NOT NULL,
+  `limpieza_minutos` int NOT NULL DEFAULT '60',
   PRIMARY KEY (`id`),
   CONSTRAINT `reglas_reserva_chk_1` CHECK ((`bloque_minutos` > 0)),
-  CONSTRAINT `reglas_reserva_chk_2` CHECK ((`max_minutos_dia` > 0))
+  CONSTRAINT `reglas_reserva_chk_2` CHECK ((`max_minutos_dia` > 0)),
+  CONSTRAINT `reglas_reserva_chk_3` CHECK ((`limpieza_minutos` >= 0))
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
@@ -73,7 +75,7 @@ CREATE TABLE `reservas` (
   `fecha` date NOT NULL,
   `inicio` time NOT NULL,
   `fin` time NOT NULL,
-  `estado` enum('confirmada','cancelada') NOT NULL DEFAULT 'confirmada',
+  `estado` enum('pendiente','confirmada','check-in','cancelada') NOT NULL DEFAULT 'confirmada',
   `tipo_uso` enum('reunión','trabajo individual','evento') NOT NULL DEFAULT 'reunión',
   `personas` int NOT NULL DEFAULT '1',
   `notas` varchar(200) NOT NULL DEFAULT '',

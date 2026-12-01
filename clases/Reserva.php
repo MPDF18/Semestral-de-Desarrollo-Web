@@ -70,7 +70,7 @@ class Reserva
 
     public function setEstado($estado)
     {
-        if (!in_array($estado, ['confirmada', 'cancelada'], true)) {
+        if (!in_array($estado, ['pendiente', 'confirmada', 'check-in', 'cancelada'], true)) {
             return false;
         }
         $this->estado = $estado;

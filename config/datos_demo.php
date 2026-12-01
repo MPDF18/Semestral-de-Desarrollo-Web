@@ -17,9 +17,12 @@ $espacios = [
     'oficina2' => ['nombre' => 'Oficina privada 2',   'tipo' => 'oficina', 'capacidad' => 4],
     'oficina3' => ['nombre' => 'Oficina privada 3',   'tipo' => 'oficina', 'capacidad' => 6],
     'terraza'  => ['nombre' => 'Terraza',             'tipo' => 'terraza', 'capacidad' => 20],
+    // Espacios de los registros semilla del docente (Hito #2)
+    'sala_cobre'     => ['nombre' => 'Sala Cobre',     'tipo' => 'sala',    'capacidad' => 10],
+    'terraza_aurora' => ['nombre' => 'Terraza Aurora', 'tipo' => 'terraza', 'capacidad' => 20],
 ];
 for ($i = 1; $i <= 20; $i++) {
-    $espacios['puesto' . $i] = ['nombre' => 'Puesto flexible ' . $i, 'tipo' => 'puesto', 'capacidad' => 1];
+    $espacios['puesto' . $i] = ['nombre' => 'Puesto Flex ' . sprintf('%02d', $i), 'tipo' => 'puesto', 'capacidad' => 1];
 }
 
 return [
@@ -75,6 +78,10 @@ return [
         3 => ['nombre' => 'Luis',  'apellido' => 'Gómez',  'correo' => 'luis.gomez@cospace.test',  'telefono' => '6000-3333', 'plan' => 'flexible', 'horas_mes' => 8],
         4 => ['nombre' => 'Ana',   'apellido' => 'Pérez',  'correo' => 'ana.perez@cospace.test',   'telefono' => '6000-4444', 'plan' => 'oficina',  'horas_mes' => 120],
         5 => ['nombre' => 'Carlos', 'apellido' => 'Díaz',  'correo' => 'carlos.diaz@cospace.test', 'telefono' => '6000-5555', 'plan' => 'flexible', 'horas_mes' => 20],
+        // Miembros de los registros semilla del docente (Hito #2)
+        6 => ['nombre' => 'Valeria', 'apellido' => 'Ortega-Quiñones', 'correo' => 'valeria.ortega@cospace.test', 'telefono' => '6000-6666', 'plan' => 'flexible', 'horas_mes' => 0],
+        7 => ['nombre' => 'Ramón', 'apellido' => 'O’Brien & Asociados', 'correo' => 'ramon.obrien@cospace.test', 'telefono' => '6000-7777', 'plan' => 'oficina', 'horas_mes' => 0],
+        8 => ['nombre' => 'Ximena', 'apellido' => 'Zúñiga', 'correo' => 'ximena.zuniga@cospace.test', 'telefono' => '6000-8888', 'plan' => 'dedicado', 'horas_mes' => 0],
     ],
 
     // Reservas de demostración. Cada una dura un bloque (ver reglas['bloque_horas']).
@@ -92,10 +99,10 @@ return [
         ['codigo' => 'CS-0111', 'miembro_id' => 1, 'espacio' => 'puesto8',  'fecha' => fecha_demo(6), 'bloque' => '09:00', 'personas' => 1, 'estado' => 'confirmada'],
         ['codigo' => 'CS-0112', 'miembro_id' => 2, 'espacio' => 'terraza',  'fecha' => fecha_demo(7), 'bloque' => '17:00', 'personas' => 12, 'estado' => 'confirmada'],
 
-        // TODO (equipo): reemplazar estos tres registros por los TRES REGISTROS SEMILLA
-        // que el docente dicta en clase en la semana 9. Ahora son valores de relleno.
-        ['codigo' => 'CS-0201', 'miembro_id' => 1, 'espacio' => 'sala1',    'fecha' => fecha_demo(8),  'bloque' => '08:00', 'personas' => 2, 'estado' => 'confirmada'],
-        ['codigo' => 'CS-0202', 'miembro_id' => 2, 'espacio' => 'puesto7',  'fecha' => fecha_demo(9),  'bloque' => '12:00', 'personas' => 1, 'estado' => 'confirmada'],
-        ['codigo' => 'CS-0203', 'miembro_id' => 3, 'espacio' => 'oficina1', 'fecha' => fecha_demo(10), 'bloque' => '14:00', 'personas' => 2, 'estado' => 'confirmada'],
+        // TRES REGISTROS SEMILLA dictados por el docente para el Hito #2 (fechas y horarios fijos).
+        // 'fin' indica la hora de término cuando la reserva dura más de un bloque.
+        ['codigo' => 'CS-7301', 'miembro_id' => 6, 'espacio' => 'sala_cobre',     'fecha' => '2026-11-12', 'bloque' => '09:00', 'fin' => '11:00', 'personas' => 4,  'estado' => 'confirmada'],
+        ['codigo' => 'CS-7302', 'miembro_id' => 7, 'espacio' => 'terraza_aurora', 'fecha' => '2026-11-14', 'bloque' => '16:00', 'fin' => '20:00', 'personas' => 15, 'estado' => 'pendiente'],
+        ['codigo' => 'CS-7303', 'miembro_id' => 8, 'espacio' => 'puesto14',       'fecha' => '2026-11-12', 'bloque' => '08:00', 'fin' => '17:00', 'personas' => 1,  'estado' => 'check-in'],
     ],
 ];

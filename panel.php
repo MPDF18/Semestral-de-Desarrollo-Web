@@ -6,17 +6,12 @@ requerir_rol(['admin']);
 $errores = isset($errores) ? $errores : [];
 $r = reglas();
 $valores = isset($valores) ? $valores : $r;
-$hoy = date('Y-m-d');
-$deHoy = [];
-foreach (reservas_todas() as $res) {
-    if ($res['fecha'] === $hoy && $res['estado'] === 'confirmada') {
-        $deHoy[] = $res;
-    }
-}
-$confirmadas = 0;
-foreach (reservas_todas() as $res) {
-    if ($res['estado'] === 'confirmada') { $confirmadas++; }
-}
+$db = conexion_local();
+$confirmadas = (int) $db->query("SELECT COUNT(*) FROM reservas WHERE estado='confirmada'")->fetchColumn();
+$totalMiembros = (int) $db->query('SELECT COUNT(*) FROM miembros')->fetchColumn();
+$deHoy = $db->query("SELECT r.codigo, m.nombre AS miembro, e.nombre AS espacio, LEFT(r.inicio,5) AS inicio, LEFT(r.fin,5) AS fin, r.estado
+    FROM reservas r JOIN miembros m USING (id_miembro) JOIN espacios e USING (id_espacio)
+    WHERE r.fecha = CURRENT_DATE AND r.estado <> 'cancelada' ORDER BY r.inicio")->fetchAll(PDO::FETCH_ASSOC);
 
 $titulo = 'Panel de administración';
 $descripcion = 'Panel de administración de CoSpace.';
@@ -28,7 +23,7 @@ require_once __DIR__ . '/includes/encabezado.php';
             <h2>Resumen</h2>
             <ul>
                 <li>Reservas confirmadas: <strong><?= e($confirmadas) ?></strong></li>
-                <li>Miembros registrados: <strong><?= e(count(miembros_todos())) ?></strong></li>
+                <li>Miembros registrados: <strong><?= e($totalMiembros) ?></strong></li>
                 <li>Reservas de hoy: <strong><?= e(count($deHoy)) ?></strong></li>
             </ul>
         </section>
@@ -50,19 +45,21 @@ require_once __DIR__ . '/includes/encabezado.php';
                         <th scope="col">Miembro</th>
                         <th scope="col">Espacio</th>
                         <th scope="col">Horario</th>
+                        <th scope="col">Estado</th>
                     </tr>
                 </thead>
                 <tbody>
                 <?php foreach ($deHoy as $res): ?>
                     <tr>
                         <td><?= e($res['codigo']) ?></td>
-                        <td><?= e(nombre_miembro($res['miembro_id'])) ?></td>
-                        <td><?= e(nombre_espacio($res['espacio'])) ?></td>
-                        <td><?= e($res['bloque']) ?> – <?= e(minutos_a_hora(hora_a_minutos($res['bloque']) + $r['bloque_horas'] * 60)) ?></td>
+                        <td><?= e($res['miembro']) ?></td>
+                        <td><?= e($res['espacio']) ?></td>
+                        <td><?= e($res['inicio']) ?> – <?= e($res['fin']) ?></td>
+                        <td><?= e(etiqueta_estado($res['estado'])) ?></td>
                     </tr>
                 <?php endforeach; ?>
                 <?php if (!$deHoy): ?>
-                    <tr><td colspan="4">No hay reservas para hoy.</td></tr>
+                    <tr><td colspan="5">No hay reservas para hoy.</td></tr>
                 <?php endif; ?>
                 </tbody>
             </table>
@@ -86,6 +83,9 @@ require_once __DIR__ . '/includes/encabezado.php';
                     <label for="eq01-max-horas">Máximo de horas por miembro al día (de 1 a 12):</label>
                     <input type="number" id="eq01-max-horas" name="max_horas_dia" min="1" max="12" value="<?= valor_anterior($valores, 'max_horas_dia') ?>" required>
                     <?= error_campo($errores, 'max_horas_dia') ?>
+                    <label for="eq01-limpieza">Tiempo libre para limpieza entre reservas de una sala (minutos, de 0 a 240):</label>
+                    <input type="number" id="eq01-limpieza" name="limpieza_minutos" min="0" max="240" step="15" value="<?= valor_anterior($valores, 'limpieza_minutos') ?>" required>
+                    <?= error_campo($errores, 'limpieza_minutos') ?>
                 </fieldset>
                 <fieldset>
                     <legend>Opciones de configuración</legend>
