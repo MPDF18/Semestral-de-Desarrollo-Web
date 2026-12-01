@@ -266,3 +266,131 @@ a:hover {
         max-width: 100%;
     }
 }
+/* 17. Hito 2: avisos, errores, éxito, paginación y accesibilidad */
+.eq01-saltar {
+    position: absolute;
+    left: -9999px;
+    background-color: #FFFFFF;
+    padding: 8px 12px;
+}
+
+.eq01-saltar:focus {
+    left: 8px;
+    top: 8px;
+    z-index: 10;
+}
+
+.eq01-aviso {
+    background-color: #F3E5F5;
+    border-left: 4px solid #6A1B9A;
+    padding: 8px 12px;
+}
+
+.eq01-aviso-global {
+    max-width: 1000px;
+    margin: 16px auto 0;
+}
+
+.eq01-errores {
+    background-color: #FDECEA;
+    border-left: 4px solid #B71C1C;
+    color: #7F1010;
+    padding: 12px 16px;
+    margin-bottom: 16px;
+}
+
+.eq01-errores ul {
+    margin-bottom: 0;
+}
+
+.eq01-error {
+    display: block;
+    color: #B71C1C;
+    font-size: 14px;
+    margin-top: 4px;
+}
+
+.eq01-exito {
+    background-color: #E8F5E9;
+    border-left: 4px solid #1B5E20;
+    padding: 12px 16px;
+    margin-bottom: 16px;
+}
+
+.eq01-formulario input[type="checkbox"] {
+    width: auto;
+    margin-right: 8px;
+}
+
+.eq01-formulario input[readonly] {
+    background-color: #F5F5F5;
+}
+
+.eq01-form-salir {
+    display: block;
+}
+
+.eq01-form-salir button {
+    background: none;
+    border: none;
+    color: #FFFFFF;
+    font-size: 16px;
+    cursor: pointer;
+    padding: 8px 12px;
+    border-radius: 4px;
+}
+
+.eq01-form-salir button:hover {
+    background-color: #F3E5F5;
+    color: #6A1B9A;
+}
+
+.eq01-menu a[aria-current="page"] {
+    background-color: #4A148C;
+}
+
+.eq01-menu a:focus-visible,
+.eq01-form-salir button:focus-visible,
+.eq01-boton:focus-visible,
+.eq01-formulario button:focus-visible {
+    outline: 3px solid #FFC107;
+    outline-offset: 2px;
+}
+
+.eq01-paginacion {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+}
+
+.eq01-paginacion a,
+.eq01-paginacion span {
+    padding: 6px 12px;
+    border: 1px solid #757575;
+    border-radius: 4px;
+}
+
+.eq01-paginacion .eq01-actual {
+    background-color: #6A1B9A;
+    color: #FFFFFF;
+    border-color: #6A1B9A;
+}
+
+.eq01-filtros {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+}
+
+.eq01-estado-cancelada {
+    color: #B71C1C;
+    font-weight: bold;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition: none !important;
+        animation: none !important;
+    }
+}

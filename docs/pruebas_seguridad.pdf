@@ -1,0 +1,109 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 842 595] /Resources << /Font << /R 4 0 R /B 5 0 R >> >> /Contents 6 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+6 0 obj
+<< /Length 3891 >>
+stream
+BT /B 23 Tf 32 548 Td (CoSpace | Pruebas de seguridad) Tj ET
+BT /R 10 Tf 32 520 Td (13 casos ejecutados contra la aplicaci\363n local. Las redirecciones indican la ruta final.) Tj ET
+BT /B 11 Tf 32 480 Td (Control) Tj ET
+BT /B 11 Tf 200 480 Td (Entrada) Tj ET
+BT /B 11 Tf 402 480 Td (Esperado) Tj ET
+BT /B 11 Tf 601 480 Td (Observado) Tj ET
+BT /B 11 Tf 757 480 Td (Estado) Tj ET
+BT /R 9 Tf 32 454 Td (Sesi\177775n obligatoria) Tj ET
+BT /R 9 Tf 200 454 Td (Visitante abre Reservas) Tj ET
+BT /R 9 Tf 402 454 Td (Redirecci\177775n a login) Tj ET
+BT /R 9 Tf 601 454 Td (/login.php) Tj ET
+BT /R 9 Tf 757 454 Td (Verificado) Tj ET
+BT /R 9 Tf 32 432 Td (Permiso del reporte) Tj ET
+BT /R 9 Tf 200 432 Td (Miembro abre el reporte) Tj ET
+BT /R 9 Tf 402 432 Td (Redirecci\177775n al inicio) Tj ET
+BT /R 9 Tf 601 432 Td (/index.php) Tj ET
+BT /R 9 Tf 757 432 Td (Verificado) Tj ET
+BT /R 9 Tf 32 410 Td (M\177775todo de eliminaci\177775n) Tj ET
+BT /R 9 Tf 200 410 Td (GET al procesador) Tj ET
+BT /R 9 Tf 402 410 Td (HTTP 405) Tj ET
+BT /R 9 Tf 601 410 Td (HTTP 405) Tj ET
+BT /R 9 Tf 757 410 Td (Verificado) Tj ET
+BT /R 9 Tf 32 388 Td (Protecci\177775n CSRF) Tj ET
+BT /R 9 Tf 200 388 Td (Recepci\177775n env\177775a formulario sin token) Tj ET
+BT /R 9 Tf 402 388 Td (HTTP 403) Tj ET
+BT /R 9 Tf 601 388 Td (HTTP 403) Tj ET
+BT /R 9 Tf 757 388 Td (Verificado) Tj ET
+BT /R 9 Tf 32 366 Td (Alcance del listado) Tj ET
+BT /R 9 Tf 200 366 Td (Juli\177775n consulta reservas) Tj ET
+BT /R 9 Tf 402 366 Td (Solo las dos reservas propias) Tj ET
+BT /R 9 Tf 601 366 Td (CS-8801, CS-8806) Tj ET
+BT /R 9 Tf 757 366 Td (Verificado) Tj ET
+BT /R 9 Tf 32 344 Td (Titular del detalle) Tj ET
+BT /R 9 Tf 200 344 Td (Juli\177775n consulta CS-8802) Tj ET
+BT /R 9 Tf 402 344 Td (HTTP 404) Tj ET
+BT /R 9 Tf 601 344 Td (HTTP 404) Tj ET
+BT /R 9 Tf 757 344 Td (Verificado) Tj ET
+BT /R 9 Tf 32 322 Td (Ap\177775strofe en buscador) Tj ET
+BT /R 9 Tf 200 322 Td (O'Connor) Tj ET
+BT /R 9 Tf 402 322 Td (Encontrar CS-8802) Tj ET
+BT /R 9 Tf 601 322 Td (CS-8802 presente: True) Tj ET
+BT /R 9 Tf 757 322 Td (Verificado) Tj ET
+BT /R 9 Tf 32 300 Td (Escape de HTML almacenado) Tj ET
+BT /R 9 Tf 200 300 Td (Nombre oficial con etiquetas b) Tj ET
+BT /R 9 Tf 402 300 Td (Etiquetas codificadas en la respuesta) Tj ET
+BT /R 9 Tf 601 300 Td (HTML escapado: True) Tj ET
+BT /R 9 Tf 757 300 Td (Verificado) Tj ET
+BT /R 9 Tf 32 278 Td (Rango inv\177775lido) Tj ET
+BT /R 9 Tf 200 278 Td (Desde 3/dic hasta 1/dic) Tj ET
+BT /R 9 Tf 402 278 Td (Mensaje de validaci\177775n) Tj ET
+BT /R 9 Tf 601 278 Td (Mensaje encontrado: True) Tj ET
+BT /R 9 Tf 757 278 Td (Verificado) Tj ET
+BT /R 9 Tf 32 256 Td (Contrase\177775a inv\177775lida) Tj ET
+BT /R 9 Tf 200 256 Td (Cuenta existente y contrase\177775a incorrecta) Tj ET
+BT /R 9 Tf 402 256 Td (Mensaje gen\177775rico) Tj ET
+BT /R 9 Tf 601 256 Td (Mensaje encontrado: True) Tj ET
+BT /R 9 Tf 757 256 Td (Verificado) Tj ET
+BT /R 9 Tf 32 234 Td (Ap\177775strofe en login) Tj ET
+BT /R 9 Tf 200 234 Td (Identificador O'Connor) Tj ET
+BT /R 9 Tf 402 234 Td (Mismo mensaje gen\177775rico) Tj ET
+BT /R 9 Tf 601 234 Td (Mensaje encontrado: True) Tj ET
+BT /R 9 Tf 757 234 Td (Verificado) Tj ET
+BT /R 9 Tf 32 212 Td (Cookie de sesi\177775n) Tj ET
+BT /R 9 Tf 200 212 Td (GET del formulario de acceso) Tj ET
+BT /R 9 Tf 402 212 Td (Cookie con HttpOnly) Tj ET
+BT /R 9 Tf 601 212 Td (HttpOnly: True) Tj ET
+BT /R 9 Tf 757 212 Td (Verificado) Tj ET
+BT /R 10 Tf 32 145 Td (Pendientes: evidencia de inyecci\363n SQL, capturas individuales del equipo.) Tj ET
+BT /R 10 Tf 32 125 Td (Los ap\363strofes de los casos de b\372squeda y login son entradas de texto ordinario.) Tj ET
+BT /R 9 Tf 32 190 Td (Fallo de conexi\363n) Tj ET
+BT /R 9 Tf 200 190 Td (Login con MySQL inaccesible) Tj ET
+BT /R 9 Tf 402 190 Td (Error gen\351rico y log privado) Tj ET
+BT /R 9 Tf 601 190 Td (HTTP 500; SQLSTATE en log) Tj ET
+BT /R 9 Tf 757 190 Td (Verificado) Tj ET
+endstream
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000249 00000 n 
+0000000346 00000 n 
+0000000448 00000 n 
+trailer
+<< /Root 1 0 R /Size 7 >>
+startxref
+4390
+%%EOF

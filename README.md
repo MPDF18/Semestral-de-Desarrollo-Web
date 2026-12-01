@@ -59,3 +59,13 @@ Copiar la carpeta en `C:\xampp\htdocs`, encender Apache en XAMPP y abrir `http:/
 - **Código de ejemplo:** propuso el encabezado y el menú (`index.html`), el contenido de `perfil.html`, las reglas de reserva de `panel.html`, la tabla y el buscador de `principal-listado.html`, el contenido de `principal-detalle.html` y los estilos de `css/estilos.css`. Los integrantes los escribieron, los probaron y los adaptaron.
 - **Documentos e imágenes:** propuso la paleta, las tipografías y los estilos de la guía de estilo, calculó los contrastes y generó `docs/guia_estilo.pdf`; unió en `docs/wireframes.pdf` los bocetos dibujados a mano por el equipo; y generó `img/logo.png` e `img/plano.png`.
 - **No usamos IA para:** la entrevista, la prueba de usabilidad ni sus resultados, que se hicieron con personas reales.
+
+## Hito 3 · Persistencia en MySQL
+
+Con PHP 8 con pdo_mysql y mbstring y MySQL 8, crear una base vacía llamada cospace con utf8mb4. Importar sql/schema.sql, sql/seed.sql y sql/procedimientos.sql en ese orden con una cuenta de mantenimiento. Cambiar la contraseña ficticia en una copia local de sql/usuario.sql y ejecutar esa copia para crear la cuenta de la aplicación. Copiar config/config.example.php a config/config.php y configurar la misma contraseña. Desde la raíz del proyecto ejecutar php -S 127.0.0.1:8000 y abrir /login.php.
+
+Versión para revisión del equipo. Las pruebas locales cubren los CRUD de reservas y miembros, los permisos de los tres roles, el reporte entre fechas y la restauración. El registro de cuentas y la auditoría de inicio de sesión siguen pendientes de integración.
+
+### Declaración de IA del Hito 3
+
+ChatGPT (Codex) generó y modificó código PHP y SQL, ejecutó pruebas locales y redactó documentación de respaldo y seguridad. El equipo debe revisar los cambios, confirmar con el docente su admisibilidad según la política del hito y documentar sus propios aportes.
